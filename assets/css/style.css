@@ -470,3 +470,15 @@ p { text-wrap: pretty; }
 .lb__nav--next { right: 0; top: 50%; transform: translateY(-50%); }
 .lb__close { right: 0; top: 0; }
 @media (max-width: 640px) { .lb { padding: var(--s-3); } .lb__nav { top: auto; bottom: 0; transform: none; } }
+
+/* ----------------------------------------------------------- ALYSIA töplamlari (bosh sahifa) */
+.setsband { background: linear-gradient(160deg, color-mix(in srgb, var(--gold-2) 22%, var(--paper)), var(--paper) 70%); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--r-lg); padding: clamp(20px, 4vw, 44px); }
+.setsband .sechead { align-items: end; }
+.setsband .sechead h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.setsband .label { color: var(--gold); font-weight: 600; }
+.setsband__n:not(:empty)::before { content: "· "; }
+.grid--sets .product__media { aspect-ratio: 16/10; background: #fff; }
+.grid--sets .product__media img { object-fit: cover; }
+.railcard--hot img { outline: 3px solid var(--gold); outline-offset: 3px; }
+.railcard--hot .railcard__name { color: var(--gold); }
+.nav-hot { color: var(--gold); font-weight: 700; }

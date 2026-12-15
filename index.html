@@ -47,6 +47,7 @@ var l=g('alysia-lang'),m={uz:'uz-Latn',en:'en',zh:'zh-CN'};if(l&&m[l]){d.lang=m[
 
     <nav class="shopnav" aria-label="Main" data-open="false">
       <a href="shop.html" data-i18n="nav.shop">Dökon</a>
+      <a class="nav-hot" href="shop.html?cat=sets" data-i18n="nav.sets">Töplamlar</a>
       <a href="gallery.html" data-i18n="nav.gallery">Galereya</a>
       <a href="care.html" data-i18n="nav.care">Parvariş</a>
       <a href="about.html" data-i18n="nav.about">Köçatxonamiz</a>
@@ -87,6 +88,10 @@ var l=g('alysia-lang'),m={uz:'uz-Latn',en:'en',zh:'zh-CN'};if(l&&m[l]){d.lang=m[
   <!-- Dökon birinçi: sahifa reklama banneri bilan emas, toifalar bilan oçiladi -->
   <section class="wrap section--tight" aria-label="Toifalar böyiça" data-i18n-aria="cat.aria">
     <div class="rail">
+      <a class="railcard railcard--hot" href="shop.html?cat=sets">
+        <img src="assets/img/thumb/o-124.webp" alt="" width="340" height="340" fetchpriority="high" decoding="async" />
+        <span class="railcard__meta"><span data-i18n="cat.sets" class="railcard__name">Töplamlar</span><span class="railcard__n" data-cat-count="sets"></span></span>
+      </a>
       <a class="railcard" href="shop.html?cat=face">
         <img src="assets/img/thumb/a-111.webp" alt="" width="340" height="340" fetchpriority="high" decoding="async" />
         <span class="railcard__meta"><span data-i18n="cat.face" class="railcard__name">Yuz parvarişi</span><span class="railcard__n" data-cat-count="face"></span></span>
@@ -103,10 +108,6 @@ var l=g('alysia-lang'),m={uz:'uz-Latn',en:'en',zh:'zh-CN'};if(l&&m[l]){d.lang=m[
         <img src="assets/img/thumb/o-106.webp" alt="" width="340" height="340" loading="lazy" decoding="async" />
         <span class="railcard__meta"><span data-i18n="cat.masks" class="railcard__name">Niqoblar</span><span class="railcard__n" data-cat-count="masks"></span></span>
       </a>
-      <a class="railcard" href="shop.html?cat=sets">
-        <img src="assets/img/thumb/o-124.webp" alt="" width="340" height="340" loading="lazy" decoding="async" />
-        <span class="railcard__meta"><span data-i18n="cat.sets" class="railcard__name">Töplamlar</span><span class="railcard__n" data-cat-count="sets"></span></span>
-      </a>
       <a class="railcard" href="shop.html?q=jing">
         <img src="assets/img/thumb/a-105.webp" alt="" width="340" height="340" loading="lazy" decoding="async" />
         <span class="railcard__meta"><span data-i18n="brand.jxt" class="railcard__name">JING XIU TANG</span></span>
@@ -115,6 +116,21 @@ var l=g('alysia-lang'),m={uz:'uz-Latn',en:'en',zh:'zh-CN'};if(l&&m[l]){d.lang=m[
         <img src="assets/img/thumb/o-102.webp" alt="" width="340" height="340" loading="lazy" decoding="async" />
         <span class="railcard__meta"><span data-i18n="brand.oupei" class="railcard__name">OUPEI</span></span>
       </a>
+    </div>
+  </section>
+
+  <!-- ALYSIA töplamlari: bosh sahifadagi eng körinarli blok -->
+  <section class="wrap section--tight" aria-labelledby="sets-h">
+    <div class="setsband">
+      <div class="sechead">
+        <div>
+          <p data-i18n="home.setsLabel" class="label">ALYSIA töplamlari</p>
+          <h2 data-i18n="home.easyTitle" id="sets-h">Töliq parvariş bir qutida</h2>
+          <p data-i18n="home.easyText">Sovğa uçun ham, özingiz uçun ham — bosqiçma-bosqiç parvariş töplamlari.</p>
+        </div>
+        <a class="btn btn--ochre" href="shop.html?cat=sets"><span data-i18n="home.easyAll">Barça töplamlar</span> <span class="setsband__n" data-cat-count="sets"></span></a>
+      </div>
+      <div class="grid grid--3 grid--sets" data-products="oupei-luxury-8,oupei-op1153,oupei-ginseng,oupei-hyaluronic-6,oupei-8d-hyaluronic,oupei-aloe-5"></div>
     </div>
   </section>
 
@@ -146,18 +162,6 @@ var l=g('alysia-lang'),m={uz:'uz-Latn',en:'en',zh:'zh-CN'};if(l&&m[l]){d.lang=m[
              style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg)" loading="lazy" decoding="async" />
       </div>
     </div>
-  </section>
-
-  <section class="wrap section--tight" aria-labelledby="easy-h">
-    <div class="sechead">
-      <div>
-        <p data-i18n="home.easyLabel" class="label">Çidamli</p>
-        <h2 data-i18n="home.easyTitle" id="easy-h">Birinçi ösimlik uçun</h2>
-        <p data-i18n="home.easyText">Bir-ikki marta suğoriş unutilsa ham çidaydigan turlar.</p>
-      </div>
-      <a class="btn btn--ghost btn--sm" href="shop.html?cat=sets" data-i18n="home.easyAll">Barça oson ösimliklar</a>
-    </div>
-    <div class="grid grid--4" data-products="oupei-witch-hazel,okady-crystal-14,oupei-aloe-5,oupei-multi-peptide"></div>
   </section>
 
   <section class="wrap section--tight" aria-labelledby="guides-h">
