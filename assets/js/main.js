@@ -658,6 +658,28 @@
   var header = $('.masthead');
   if (header) window.addEventListener('scroll', function () { header.classList.toggle('is-scrolled', window.scrollY > 8); }, { passive: true });
 
+  // ---------- ALYSIA slayderi: 5 soniyada o'zi aylanadi, sichqonça ustida tursa töxtaydi ----------
+  $$('[data-slider]').forEach(function (box) {
+    var track = box.querySelector('[data-slider-track]'), slides = track.children, n = slides.length, cur = 0, timer = null;
+    var dots = box.querySelector('[data-slider-dots]');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (var i = 0; i < n; i++) (function (i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'hero__dot';
+      b.setAttribute('aria-label', t('hero.dot', { n: i + 1 })); b.addEventListener('click', function () { go(i); restart(); });
+      dots.appendChild(b);
+    })(i);
+    function paint() { for (var i = 0; i < n; i++) dots.children[i].setAttribute('aria-current', i === cur); }
+    function go(i) { cur = (i + n) % n; track.scrollTo({ left: slides[cur].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); paint(); }
+    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(cur + 1); }, 5000); }
+    box.querySelector('[data-slider-prev]').addEventListener('click', function () { go(cur - 1); restart(); });
+    box.querySelector('[data-slider-next]').addEventListener('click', function () { go(cur + 1); restart(); });
+    box.addEventListener('mouseenter', function () { clearInterval(timer); });
+    box.addEventListener('mouseleave', restart);
+    var st; track.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () {
+      var c = Math.round(track.scrollLeft / track.clientWidth); if (c !== cur) { cur = c; paint(); } }, 120); }, { passive: true });
+    paint(); restart();
+  });
+
   // Tashqi foydalaniş uçun (README dagi misol)
   window.ALYSIA = { addItem: addToCart, cart: cart, totals: totals, setLang: setLang, setTheme: setTheme, money: money };
 })();

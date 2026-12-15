@@ -482,3 +482,21 @@ p { text-wrap: pretty; }
 .railcard--hot img { outline: 3px solid var(--gold); outline-offset: 3px; }
 .railcard--hot .railcard__name { color: var(--gold); }
 .nav-hot { color: var(--gold); font-weight: 700; }
+
+/* ----------------------------------------------------------- ALYSIA slayderi */
+.hero { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); background: #fff; }
+.hero__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero__track::-webkit-scrollbar { display: none; }
+.hero__slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; position: relative; display: flex; flex-direction: column; }
+.hero__slide img { display: block; width: 100%; aspect-ratio: 16/9; max-height: 68vh; object-fit: contain; background: var(--bg, #fff); }
+.hero__cap { display: flex; flex-direction: column; gap: 2px; padding: 14px clamp(16px, 3vw, 32px) 16px; padding-right: 110px; background: #0b1630; color: #fff; flex: 1; }
+.hero__cap .label { color: var(--gold-2); }
+.hero__cap strong { font-size: clamp(1rem, 2.2vw, 1.5rem); line-height: 1.25; max-width: 32ch; }
+.hero__nav { position: absolute; top: calc(50% - 34px); transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.88); color: #1b1403; border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.hero__nav svg { width: 22px; height: 22px; }
+.hero__nav--prev { left: 12px; } .hero__nav--next { right: 12px; }
+.hero__nav:hover { background: #fff; }
+.hero__dots { position: absolute; right: clamp(16px, 3vw, 32px); bottom: 18px; display: flex; gap: 8px; }
+.hero__dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.55); cursor: pointer; transition: width .25s; }
+.hero__dot[aria-current="true"] { width: 26px; border-radius: 6px; background: var(--gold-2); }
+@media (max-width: 560px) { .hero__nav { width: 36px; height: 36px; } .hero__cap { padding-right: 90px; } .hero__cap strong { font-size: .95rem; } }
